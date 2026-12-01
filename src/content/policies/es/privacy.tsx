@@ -8,6 +8,7 @@ export function PrivacyPolicy() {
   const shipping = getShipping("es", es);
   const { businessName, businessAddress } = siteConfig.legal;
   const controller = businessName ?? siteConfig.name;
+  const ads = Boolean(siteConfig.ads.metaPixelId);
   return (
     <>
       <p>
@@ -26,9 +27,27 @@ export function PrivacyPolicy() {
       <h3>Cuando navegas por nuestra web</h3>
       <p>
         Usamos una cookie esencial para recordar lo que hay en tu carrito. Contiene una referencia
-        del carrito, no tu nombre ni tus datos de contacto, y caduca a los 14 días. Nuestra web no usa
-        cookies analíticas ni publicitarias.
+        del carrito, no tu nombre ni tus datos de contacto, y caduca a los 14 días.
+        {ads ? null : " Nuestra web no usa cookies analíticas ni publicitarias."}
       </p>
+      {ads ? (
+        <p>
+          <strong>Cookies publicitarias, solo si las aceptas.</strong> Nos anunciamos en Facebook e
+          Instagram. Si pulsas &laquo;Aceptar&raquo; en nuestro aviso de cookies, nuestra web carga
+          el Píxel de Meta, de Meta Platforms Ireland Ltd. Este instala cookies (_fbp, y _fbc
+          cuando llegas desde un anuncio) e informa a Meta de las páginas y productos que ves, de lo
+          que añades al carrito y de cuándo empiezas a pagar, para que sepamos qué anuncios
+          funcionan y te mostremos otros más relevantes. Meta puede combinarlo con lo que ya sabe de
+          ti si usas sus aplicaciones. Si lo rechazas, no ocurre nada de esto. Te lo volvemos a
+          preguntar al cabo de un año y puedes cambiar tu respuesta cuando quieras con
+          &laquo;Configurar cookies&raquo;, al final de cada página. Meta explica su propio uso de
+          estos datos en su{" "}
+          <a href="https://www.facebook.com/privacy/policy/" rel="noopener noreferrer" target="_blank">
+            política de privacidad
+          </a>
+          .
+        </p>
+      ) : null}
       <p>
         Como cualquier web, nuestro proveedor de alojamiento procesa automáticamente información
         técnica, como tu dirección IP y el tipo de navegador, para mostrar las páginas de forma
@@ -81,6 +100,12 @@ export function PrivacyPolicy() {
         <li>
           <strong>Proveedores de pago</strong>, para cobrar el pago y prevenir el fraude.
         </li>
+        {ads ? (
+          <li>
+            <strong>Meta</strong> (Facebook e Instagram), solo si aceptas las cookies publicitarias,
+            como se explica más arriba.
+          </li>
+        ) : null}
         <li>Las autoridades, cuando la ley lo exija.</li>
       </ul>
 
@@ -90,6 +115,7 @@ export function PrivacyPolicy() {
         ejecutar nuestro contrato contigo (tu pedido), para cumplir obligaciones legales (por ejemplo,
         conservar los registros fiscales) y por nuestro interés legítimo en gestionar una tienda
         segura y responder a tus mensajes.
+        {ads ? " Las cookies publicitarias solo se usan con tu consentimiento, que puedes retirar en cualquier momento." : null}
       </p>
 
       <h2>Cuánto tiempo los conservamos</h2>

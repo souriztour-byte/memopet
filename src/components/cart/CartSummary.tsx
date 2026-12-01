@@ -4,6 +4,7 @@ import Link from "next/link";
 import { localizePath } from "@/i18n/config";
 import { useI18n } from "@/i18n/I18nProvider";
 import { fmt } from "@/i18n/format";
+import { trackInitiateCheckout, withCampaign } from "@/lib/analytics/meta";
 import type { Cart, CartDiscount } from "@/lib/commerce/types";
 import { offers } from "@/lib/content/offers";
 import { formatMoney } from "@/lib/format";
@@ -57,7 +58,15 @@ export function CartSummary({
       )}
       <p className="small">{t.taxesNote}</p>
       {cart.checkoutUrl ? (
-        <a className="btn btn-gold btn-block" href={cart.checkoutUrl}>
+        <a
+          className="btn btn-gold btn-block"
+          href={cart.checkoutUrl}
+          onClick={(e) => {
+            trackInitiateCheckout(cart);
+            // Carry the ad's utm_… tags into Shopify's checkout (only with consent).
+            e.currentTarget.href = withCampaign(e.currentTarget.href);
+          }}
+        >
           {t.checkout}
         </a>
       ) : (

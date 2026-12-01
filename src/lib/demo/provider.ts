@@ -118,6 +118,7 @@ export function buildCart(lines: DemoLine[], lang: Locale): Cart {
         selectedOptions: variant.selectedOptions,
         image: variant.image ?? product.featuredImage,
         product: {
+          id: product.id,
           handle: product.handle,
           title: product.title,
           illustration: product.illustration,

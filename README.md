@@ -214,6 +214,22 @@ NEXT_PUBLIC_LEGAL_BUSINESS_NAME=...
 NEXT_PUBLIC_LEGAL_BUSINESS_ADDRESS=...
 ```
 
+## Ads and the Meta Pixel
+
+Set `NEXT_PUBLIC_META_PIXEL_ID` to turn on Facebook & Instagram ad tracking. The site then shows
+a cookie banner (Accept / Decline, with "Cookie settings" in the footer to change the answer)
+and loads the Meta Pixel only after a visitor accepts. It sends PageView, ViewContent,
+AddToCart, InitiateCheckout and Lead, carries the ad's `utm_…` tags into Shopify's checkout,
+and the privacy policy describes the pixel. Purchases are tracked by Shopify's
+Facebook & Instagram app. Without the variable there is no banner and no tracking. Code:
+`src/lib/analytics/`, `src/components/analytics/`. Setup steps and the ad plan:
+[`docs/ADS.md`](docs/ADS.md).
+
+```
+NEXT_PUBLIC_META_PIXEL_ID=
+NEXT_PUBLIC_META_CATALOG_COUNTRY=ES
+```
+
 ## Where the content comes from
 
 The site states nothing that isn’t in one of these sources:

@@ -402,6 +402,14 @@ export const es: Dictionary = {
     title: "Esta página se ha escapado a jugar.",
     lead: "La página que buscas no existe o se ha movido.",
   },
+  consent: {
+    title: "Cookies para nuestros anuncios",
+    text: "Nos gustaría usar las cookies de Meta para saber qué anuncios de Facebook e Instagram funcionan y mostrarte otros más relevantes. No se instala nada si no aceptas. Más información en nuestra {privacy}.",
+    privacy: "política de privacidad",
+    accept: "Aceptar",
+    decline: "Rechazar",
+    settings: "Configurar cookies",
+  },
   error: {
     eyebrow: "Algo ha salido mal",
     title: "No hemos podido cargar esta página.",

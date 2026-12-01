@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import { notFound } from "next/navigation";
+import { ConsentBanner } from "@/components/analytics/ConsentBanner";
+import { MetaPixel } from "@/components/analytics/MetaPixel";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { CartProvider } from "@/components/cart/CartProvider";
 import { Footer } from "@/components/layout/Footer";
@@ -102,6 +104,12 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
             <SmoothScroll />
             <ScrollMemory />
             <SearchOverlay />
+            {siteConfig.ads.metaPixelId ? (
+              <>
+                <MetaPixel />
+                <ConsentBanner />
+              </>
+            ) : null}
           </CartProvider>
         </I18nProvider>
       </body>

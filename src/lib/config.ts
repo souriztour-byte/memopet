@@ -43,6 +43,22 @@ export const siteConfig = {
     businessName: clean(process.env.NEXT_PUBLIC_LEGAL_BUSINESS_NAME),
     businessAddress: clean(process.env.NEXT_PUBLIC_LEGAL_BUSINESS_ADDRESS),
   },
+
+  /**
+   * Advertising. With NEXT_PUBLIC_META_PIXEL_ID set, the site shows a cookie
+   * banner and, only once a visitor accepts, loads the Meta Pixel (Facebook
+   * and Instagram ads). Without it there is no banner and no tracking at all.
+   * See docs/ADS.md.
+   */
+  ads: {
+    metaPixelId: clean(process.env.NEXT_PUBLIC_META_PIXEL_ID)?.replace(/\D/g, "") || null,
+    /**
+     * Country in the product IDs of the catalog that Shopify's Facebook &
+     * Instagram app sends to Meta ("shopify_ES_<product>_<variant>"), so pixel
+     * events match catalog products.
+     */
+    catalogCountry: clean(process.env.NEXT_PUBLIC_META_CATALOG_COUNTRY)?.toUpperCase() ?? "ES",
+  },
 } as const;
 
 /** Header navigation; labels come from `dict.nav`. */

@@ -182,6 +182,7 @@ const CART = /* GraphQL */ `
               ...ImageFields
             }
             product {
+              id
               handle
               title
               productType

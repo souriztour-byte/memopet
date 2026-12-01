@@ -7,6 +7,7 @@ export function PrivacyPolicy() {
   const shipping = getShipping("en", en);
   const { businessName, businessAddress } = siteConfig.legal;
   const controller = businessName ?? siteConfig.name;
+  const ads = Boolean(siteConfig.ads.metaPixelId);
   return (
     <>
       <p>
@@ -25,9 +26,26 @@ export function PrivacyPolicy() {
       <h3>When you browse our website</h3>
       <p>
         We use one essential cookie to remember what is in your cart. It contains a cart reference,
-        not your name or contact details, and expires after 14 days. Our website does not use
-        analytics or advertising cookies.
+        not your name or contact details, and expires after 14 days.
+        {ads ? null : " Our website does not use analytics or advertising cookies."}
       </p>
+      {ads ? (
+        <p>
+          <strong>Advertising cookies, only if you accept.</strong> We advertise on Facebook and
+          Instagram. If you click &ldquo;Accept&rdquo; in our cookie banner, our website loads the
+          Meta Pixel, from Meta Platforms Ireland Ltd. It sets cookies (_fbp, and _fbc when you
+          arrive from an ad) and tells Meta which pages and products you view, what you add to your
+          cart and when you start checkout, so we can see which ads work and show more relevant
+          ones. Meta may combine this with what it already knows about you if you use its apps.
+          If you decline, none of this happens. We ask again after a year, and you can change your
+          answer at any time with &ldquo;Cookie settings&rdquo; at the bottom of every page. Meta
+          describes its own use of this data in its{" "}
+          <a href="https://www.facebook.com/privacy/policy/" rel="noopener noreferrer" target="_blank">
+            privacy policy
+          </a>
+          .
+        </p>
+      ) : null}
       <p>
         Like any website, our hosting provider automatically processes technical information such as
         your IP address and browser type to deliver pages securely.
@@ -71,6 +89,12 @@ export function PrivacyPolicy() {
         <li>
           <strong>Payment providers</strong>, to take payment and prevent fraud.
         </li>
+        {ads ? (
+          <li>
+            <strong>Meta</strong> (Facebook and Instagram), only if you accept advertising
+            cookies, as described above.
+          </li>
+        ) : null}
         <li>Authorities, where the law requires it.</li>
       </ul>
 
@@ -79,6 +103,7 @@ export function PrivacyPolicy() {
         Where data-protection law such as the GDPR applies, we process your data to perform our
         contract with you (your order), to meet legal obligations (for example, keeping tax records),
         and for our legitimate interests in running a secure shop and answering your messages.
+        {ads ? " Advertising cookies are used only with your consent, which you can withdraw at any time." : null}
       </p>
 
       <h2>How long we keep it</h2>

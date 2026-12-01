@@ -7,6 +7,7 @@ import { SoftImage } from "@/components/ui/SoftImage";
 import { BagIcon, CheckIcon, RulerIcon, ShareIcon, TruckIcon } from "@/components/ui/icons";
 import { fmt } from "@/i18n/format";
 import { useI18n } from "@/i18n/I18nProvider";
+import { trackViewContent } from "@/lib/analytics/meta";
 import { isColourOption, isSizeOption, sizeChartImage, swatchFor } from "@/lib/commerce/presentation";
 import type { Image as ImageType, Product, ProductVariant } from "@/lib/commerce/types";
 import { bundlePrice, offerMoney, offers } from "@/lib/content/offers";
@@ -54,6 +55,14 @@ export function ProductDetail({
 
   const variant = product.variants.find((v) => matches(v, selection)) ?? null;
   const available = Boolean(variant?.availableForSale);
+
+  // One ViewContent per product opened (not per option change), for the ads.
+  const viewed = useRef<string | null>(null);
+  useEffect(() => {
+    if (viewed.current === product.id) return;
+    viewed.current = product.id;
+    trackViewContent(product, variant);
+  }, [product, variant]);
 
   const buyRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);

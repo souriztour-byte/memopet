@@ -1,0 +1,52 @@
+/* A small card in the bottom-left corner (full width on phones, above the
+   tab bar). It sits under the toast so "Added to cart" stays visible. */
+.banner {
+  position: fixed;
+  z-index: 58;
+  left: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  width: min(420px, calc(100% - 32px));
+  display: grid;
+  gap: 10px;
+  padding: 20px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  animation: rise var(--dur-fast, 200ms) var(--ease-out, ease-out);
+}
+@media (max-width: 760px) {
+  .banner {
+    bottom: calc(var(--tabbar-h) + 12px + env(safe-area-inset-bottom, 0px));
+  }
+}
+.title {
+  margin: 0;
+  font-family: var(--body);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.text {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .banner {
+    animation: none;
+  }
+}

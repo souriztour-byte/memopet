@@ -89,6 +89,7 @@ type RawCart = {
       selectedOptions: { name: string; value: string }[];
       image: Image | null;
       product: {
+        id: string;
         handle: string;
         title: string;
         productType: string;
@@ -176,6 +177,7 @@ function reshapeCart(c: RawCart): Cart {
           ),
           image: line.merchandise.image ?? product.featuredImage,
           product: {
+            id: product.id,
             handle: product.handle,
             title: product.title,
             illustration,

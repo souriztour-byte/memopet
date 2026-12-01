@@ -99,6 +99,7 @@ export type CartLine = {
     selectedOptions: SelectedOption[];
     image: Image | null;
     product: {
+      id: string;
       handle: string;
       title: string;
       illustration: Illustration;

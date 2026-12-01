@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CookieSettingsButton } from "@/components/analytics/ConsentBanner";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { getLocalPolicies } from "@/content/policies";
 import { localizePath } from "@/i18n/config";
@@ -71,6 +72,7 @@ export async function Footer() {
       <div className="wrap">
         <div className={styles.bottom}>
           <span>{fmt(t.copyright, { year, name: siteConfig.name })}</span>
+          {siteConfig.ads.metaPixelId ? <CookieSettingsButton className={styles.cookies} /> : null}
         </div>
       </div>
     </footer>

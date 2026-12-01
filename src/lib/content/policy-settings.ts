@@ -5,7 +5,7 @@
  */
 export const policySettings = {
   /** ISO date, shown in each language's date format. */
-  lastUpdated: "2026-10-06",
+  lastUpdated: "2026-12-01",
   /** Cancellation/withdrawal period for online orders (14 days is the EU/UK minimum). */
   returnWindowDays: 14,
 } as const;

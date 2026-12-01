@@ -7,6 +7,7 @@ import { Wordmark } from "@/components/brand/Wordmark";
 import { useCart } from "@/components/cart/CartProvider";
 import { CheckIcon, MailIcon } from "@/components/ui/icons";
 import { localizePath } from "@/i18n/config";
+import { trackLead } from "@/lib/analytics/meta";
 import { fmt } from "@/i18n/format";
 import { useI18n } from "@/i18n/I18nProvider";
 import { rich } from "@/i18n/rich";
@@ -41,6 +42,7 @@ export function WelcomeSignup() {
       }
       if (result.cart) replaceCart(result.cart);
       setCode(result.code);
+      trackLead();
     });
   };
 

@@ -398,6 +398,14 @@ export const en = {
     title: "This page ran off to play.",
     lead: "The page you’re looking for doesn’t exist or has moved.",
   },
+  consent: {
+    title: "Cookies for our ads",
+    text: "We’d like to use Meta’s cookies to see which of our Facebook and Instagram ads work and to show you more relevant ones. Nothing is set unless you accept. More in our {privacy}.",
+    privacy: "privacy policy",
+    accept: "Accept",
+    decline: "Decline",
+    settings: "Cookie settings",
+  },
   error: {
     eyebrow: "Something went wrong",
     title: "We couldn’t load this page.",

@@ -12,6 +12,7 @@ import {
 } from "react";
 import { addItemAction, updateItemAction } from "@/app/actions/cart";
 import { useI18n } from "@/i18n/I18nProvider";
+import { trackAddToCart } from "@/lib/analytics/meta";
 import type { Cart, ProductSummary } from "@/lib/commerce/types";
 
 type CartContextValue = {
@@ -89,6 +90,7 @@ export function CartProvider({
         return false;
       }
       setCart(result.cart);
+      trackAddToCart(result.cart, merchandiseId, quantity);
       notify(dict.cart.added);
       return true;
     },

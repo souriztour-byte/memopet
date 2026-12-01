@@ -91,3 +91,19 @@
   -webkit-text-stroke: 1px var(--gold-line);
   user-select: none;
 }
+/* "Cookie settings": a quiet link in the bottom row. */
+.cookies {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cookies:hover {
+  color: var(--ink);
+}

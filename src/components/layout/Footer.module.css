@@ -91,3 +91,16 @@
   -webkit-text-stroke: 1px var(--gold-line);
   user-select: none;
 }
+/* "Cookie settings": a text button styled like the row it sits in. */
+.cookies {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

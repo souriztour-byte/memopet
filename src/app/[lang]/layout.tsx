@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Inter } from "next/font/google";
 import { notFound } from "next/navigation";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { CartProvider } from "@/components/cart/CartProvider";
+import { CookieConsent } from "@/components/consent/CookieConsent";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { TabBar } from "@/components/layout/TabBar";
@@ -102,6 +103,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
             <SmoothScroll />
             <ScrollMemory />
             <SearchOverlay />
+            <CookieConsent />
           </CartProvider>
         </I18nProvider>
       </body>

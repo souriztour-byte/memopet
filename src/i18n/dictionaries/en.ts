@@ -53,6 +53,14 @@ export const en = {
     faq: "FAQ",
     contact: "Contact",
   },
+  consent: {
+    label: "Cookies",
+    message:
+      "We’d like to use advertising cookies (Meta Pixel) to see which of our ads work and to show you relevant ones. They only run if you accept.",
+    more: "Privacy policy",
+    accept: "Accept",
+    reject: "Reject",
+  },
   footer: {
     shop: "Shop",
     help: "Help",
@@ -64,6 +72,7 @@ export const en = {
     faq: "FAQ",
     contact: "Contact",
     copyright: "© {year} {name} · Online pet shop",
+    cookieSettings: "Cookie settings",
   },
   photos: {
     groomingCare: "Silicone paw washers in blue, pink and green",

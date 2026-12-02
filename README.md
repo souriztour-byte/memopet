@@ -191,6 +191,34 @@ Shopify. Their numbers live in `src/lib/content/offers.ts`; change Shopify and t
 
 The two discounts don’t stack with each other; Shopify applies the better one.
 
+### Meta Pixel (Facebook & Instagram ads)
+
+1. In Meta Events Manager, create a pixel (*Data sources → Add → Web*) and copy its ID.
+2. Set `NEXT_PUBLIC_META_PIXEL_ID` to that ID (on Railway: *Variables*, then redeploy).
+3. With an ID set, the site shows a cookie banner (Aceptar / Rechazar). The pixel loads only after
+   the visitor accepts, as Spanish and EU law require. The footer gets a "Cookie settings" link
+   to change the answer, and the privacy policy describes the pixel. Without an ID, none of
+   this appears.
+
+Events sent from this site (`src/lib/analytics/meta-pixel.ts`):
+
+| Event | When |
+| --- | --- |
+| `PageView` | Every page |
+| `ViewContent` | A product page opens |
+| `AddToCart` | A product is added to the cart |
+| `InitiateCheckout` | The checkout button is pressed |
+
+Events from before the visitor answers the banner wait, and are sent only if they accept.
+**Purchases happen on Shopify's checkout**, so they are tracked there: install Shopify's
+**Facebook & Instagram** app and connect the same pixel. That app also sends the product catalog
+and server-side events (Conversions API). `content_ids` are the numeric Shopify variant IDs.
+Check that they match the catalog's item IDs in *Commerce Manager* before you run catalog
+(dynamic) ads. Test with Events Manager → *Test events*.
+
+If the store's privacy policy is written in Shopify admin, it replaces the local one; add the
+Meta Pixel paragraph there too.
+
 ### Keeping pages fresh
 
 Catalog pages are cached for an hour. For instant updates, add Shopify webhooks for product and

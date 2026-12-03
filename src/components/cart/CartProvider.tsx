@@ -12,6 +12,7 @@ import {
 } from "react";
 import { addItemAction, updateItemAction } from "@/app/actions/cart";
 import { useI18n } from "@/i18n/I18nProvider";
+import { metaContentId, trackMeta } from "@/lib/analytics/meta-pixel";
 import type { Cart, ProductSummary } from "@/lib/commerce/types";
 
 type CartContextValue = {
@@ -90,6 +91,19 @@ export function CartProvider({
       }
       setCart(result.cart);
       notify(dict.cart.added);
+      const line = result.cart.lines.find((l) => l.merchandise.id === merchandiseId);
+      trackMeta("AddToCart", {
+        content_ids: [metaContentId(merchandiseId)],
+        content_type: "product",
+        content_name: line?.merchandise.product.title,
+        num_items: quantity,
+        ...(line
+          ? {
+              value: Number(line.cost.amountPerQuantity.amount) * quantity,
+              currency: line.cost.amountPerQuantity.currencyCode,
+            }
+          : {}),
+      });
       return true;
     },
     [lang, dict, notify],

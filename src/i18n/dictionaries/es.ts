@@ -50,6 +50,14 @@ export const es: Dictionary = {
     faq: "Ayuda",
     contact: "Contacto",
   },
+  consent: {
+    label: "Cookies",
+    message:
+      "Nos gustaría usar cookies publicitarias (Meta Pixel) para saber qué anuncios funcionan y mostrarte los que te interesen. Solo se activan si las aceptas.",
+    more: "Política de privacidad",
+    accept: "Aceptar",
+    reject: "Rechazar",
+  },
   footer: {
     shop: "Tienda",
     help: "Ayuda",
@@ -61,6 +69,7 @@ export const es: Dictionary = {
     faq: "Preguntas frecuentes",
     contact: "Contacto",
     copyright: "© {year} {name} · Tienda online para mascotas",
+    cookieSettings: "Preferencias de cookies",
   },
   photos: {
     groomingCare: "Limpiapatas de silicona en azul, rosa y verde",

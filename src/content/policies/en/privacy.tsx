@@ -1,5 +1,6 @@
 import { ContactLine } from "@/components/content/ContactLine";
 import { en } from "@/i18n/dictionaries/en";
+import { metaPixelId } from "@/lib/analytics/meta-pixel";
 import { siteConfig } from "@/lib/config";
 import { getShipping } from "@/lib/content/shipping";
 
@@ -25,9 +26,25 @@ export function PrivacyPolicy() {
       <h3>When you browse our website</h3>
       <p>
         We use one essential cookie to remember what is in your cart. It contains a cart reference,
-        not your name or contact details, and expires after 14 days. Our website does not use
-        analytics or advertising cookies.
+        not your name or contact details, and expires after 14 days.
+        {metaPixelId ? null : " Our website does not use analytics or advertising cookies."}
       </p>
+      {metaPixelId ? (
+        <p>
+          Only if you accept them in the cookie notice, we use the <strong>Meta Pixel</strong> (Meta
+          Platforms Ireland Ltd., the company behind Facebook and Instagram). It sets advertising
+          cookies and tells Meta which pages and products you view, what you add to your cart and
+          when you start checkout, together with technical data such as your IP address and browser.
+          We use it to measure our ads on Facebook and Instagram and to show them to people who may
+          be interested. Meta may process this data outside the European Economic Area, with the
+          safeguards described in its{" "}
+          <a href="https://www.facebook.com/privacy/policy/" rel="noopener noreferrer" target="_blank">
+            privacy policy
+          </a>
+          . If you reject them, the pixel is not loaded. You can change your choice at any time under
+          &ldquo;Cookie settings&rdquo; at the bottom of every page.
+        </p>
+      ) : null}
       <p>
         Like any website, our hosting provider automatically processes technical information such as
         your IP address and browser type to deliver pages securely.
@@ -53,6 +70,9 @@ export function PrivacyPolicy() {
         <li>To process, ship and support your order, including returns and refunds.</li>
         <li>To send you order and shipping confirmation emails.</li>
         <li>To answer your questions.</li>
+        {metaPixelId ? (
+          <li>If you accept advertising cookies, to measure and improve our ads on Facebook and Instagram.</li>
+        ) : null}
         <li>To keep our website secure and to meet our legal and tax obligations.</li>
       </ul>
       <p>We do not sell your personal data.</p>
@@ -71,6 +91,11 @@ export function PrivacyPolicy() {
         <li>
           <strong>Payment providers</strong>, to take payment and prevent fraud.
         </li>
+        {metaPixelId ? (
+          <li>
+            <strong>Meta</strong>, only if you accept advertising cookies, to measure our ads.
+          </li>
+        ) : null}
         <li>Authorities, where the law requires it.</li>
       </ul>
 
@@ -79,6 +104,9 @@ export function PrivacyPolicy() {
         Where data-protection law such as the GDPR applies, we process your data to perform our
         contract with you (your order), to meet legal obligations (for example, keeping tax records),
         and for our legitimate interests in running a secure shop and answering your messages.
+        {metaPixelId
+          ? " Advertising cookies are based on your consent, which you can withdraw at any time."
+          : null}
       </p>
 
       <h2>How long we keep it</h2>

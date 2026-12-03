@@ -1,5 +1,6 @@
 import { ContactLine } from "@/components/content/ContactLine";
 import { es } from "@/i18n/dictionaries/es";
+import { metaPixelId } from "@/lib/analytics/meta-pixel";
 import { siteConfig } from "@/lib/config";
 import { getShipping } from "@/lib/content/shipping";
 
@@ -26,9 +27,25 @@ export function PrivacyPolicy() {
       <h3>Cuando navegas por nuestra web</h3>
       <p>
         Usamos una cookie esencial para recordar lo que hay en tu carrito. Contiene una referencia
-        del carrito, no tu nombre ni tus datos de contacto, y caduca a los 14 días. Nuestra web no usa
-        cookies analíticas ni publicitarias.
+        del carrito, no tu nombre ni tus datos de contacto, y caduca a los 14 días.
+        {metaPixelId ? null : " Nuestra web no usa cookies analíticas ni publicitarias."}
       </p>
+      {metaPixelId ? (
+        <p>
+          Solo si las aceptas en el aviso de cookies, usamos el <strong>píxel de Meta</strong>{" "}
+          (Meta Platforms Ireland Ltd., empresa de Facebook e Instagram). Coloca cookies publicitarias
+          y envía a Meta qué páginas y productos ves, lo que añades al carrito y cuándo empiezas el
+          pago, junto con datos técnicos como tu dirección IP y tu navegador. Lo usamos para medir
+          nuestros anuncios en Facebook e Instagram y mostrarlos a personas a las que puedan
+          interesar. Meta puede tratar estos datos fuera del Espacio Económico Europeo, con las
+          garantías que describe su{" "}
+          <a href="https://www.facebook.com/privacy/policy/" rel="noopener noreferrer" target="_blank">
+            política de privacidad
+          </a>
+          . Si las rechazas, el píxel no se carga. Puedes cambiar tu decisión cuando quieras en
+          &laquo;Preferencias de cookies&raquo;, al pie de cada página.
+        </p>
+      ) : null}
       <p>
         Como cualquier web, nuestro proveedor de alojamiento procesa automáticamente información
         técnica, como tu dirección IP y el tipo de navegador, para mostrar las páginas de forma
@@ -59,6 +76,12 @@ export function PrivacyPolicy() {
         <li>Para procesar, enviar y gestionar tu pedido, incluidas las devoluciones y los reembolsos.</li>
         <li>Para enviarte los correos de confirmación del pedido y del envío.</li>
         <li>Para responder a tus preguntas.</li>
+        {metaPixelId ? (
+          <li>
+            Si aceptas las cookies publicitarias, para medir y mejorar nuestros anuncios en Facebook e
+            Instagram.
+          </li>
+        ) : null}
         <li>
           Para mantener la seguridad de nuestra web y cumplir nuestras obligaciones legales y
           fiscales.
@@ -81,6 +104,12 @@ export function PrivacyPolicy() {
         <li>
           <strong>Proveedores de pago</strong>, para cobrar el pago y prevenir el fraude.
         </li>
+        {metaPixelId ? (
+          <li>
+            <strong>Meta</strong>, solo si aceptas las cookies publicitarias, para medir nuestros
+            anuncios.
+          </li>
+        ) : null}
         <li>Las autoridades, cuando la ley lo exija.</li>
       </ul>
 
@@ -90,6 +119,9 @@ export function PrivacyPolicy() {
         ejecutar nuestro contrato contigo (tu pedido), para cumplir obligaciones legales (por ejemplo,
         conservar los registros fiscales) y por nuestro interés legítimo en gestionar una tienda
         segura y responder a tus mensajes.
+        {metaPixelId
+          ? " Las cookies publicitarias se basan en tu consentimiento, que puedes retirar en cualquier momento."
+          : null}
       </p>
 
       <h2>Cuánto tiempo los conservamos</h2>

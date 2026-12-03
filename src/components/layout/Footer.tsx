@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Wordmark } from "@/components/brand/Wordmark";
+import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
 import { getLocalPolicies } from "@/content/policies";
 import { localizePath } from "@/i18n/config";
 import { fmt } from "@/i18n/format";
@@ -71,6 +72,7 @@ export async function Footer() {
       <div className="wrap">
         <div className={styles.bottom}>
           <span>{fmt(t.copyright, { year, name: siteConfig.name })}</span>
+          <CookieSettingsButton label={t.cookieSettings} className={styles.cookies} />
         </div>
       </div>
     </footer>

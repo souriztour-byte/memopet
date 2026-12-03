@@ -3,6 +3,7 @@
 import { useEffect, useId, useMemo, useRef, useState, useTransition, ViewTransition } from "react";
 import { Illustration } from "@/components/art/Illustration";
 import { useCart } from "@/components/cart/CartProvider";
+import { metaContentId, trackMeta } from "@/lib/analytics/meta-pixel";
 import { SoftImage } from "@/components/ui/SoftImage";
 import { BagIcon, CheckIcon, RulerIcon, ShareIcon, TruckIcon } from "@/components/ui/icons";
 import { fmt } from "@/i18n/format";
@@ -54,6 +55,20 @@ export function ProductDetail({
 
   const variant = product.variants.find((v) => matches(v, selection)) ?? null;
   const available = Boolean(variant?.availableForSale);
+
+  // Meta Pixel: someone looked at this product (sent once cookies are accepted).
+  const firstVariant = product.variants[0];
+  useEffect(() => {
+    trackMeta("ViewContent", {
+      content_ids: [metaContentId(firstVariant?.id ?? product.id)],
+      content_type: "product",
+      content_name: product.title,
+      value: Number(product.priceRange.minVariantPrice.amount),
+      currency: product.priceRange.minVariantPrice.currencyCode,
+    });
+    // Once per product, not on every option change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [product.id]);
 
   const buyRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
